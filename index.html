@@ -188,6 +188,80 @@
             box-shadow: 0 8px 20px rgba(0,0,0,0.35);
             z-index: 9999;
         }
+
+        /* Pop-up Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 10, 14, 0.78);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10000;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .modal-card {
+            background: #2b1f26;
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 32px 26px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .modal-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-rose);
+            color: #241b21;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body>
@@ -238,6 +312,18 @@
         </div>
     </div>
 
+    <!-- New Letter Pop-up -->
+    <div class="modal-overlay" id="new-letter-modal">
+        <div class="modal-card">
+            <h3>💌 A new love letter has arrived</h3>
+            <p>You have an unread note waiting on Page 2. Would you like to open it now?</p>
+            <div class="modal-actions">
+                <a href="page2.html" class="btn-primary">Proceed to Page 2 →</a>
+                <button class="btn-secondary" onclick="closeModal()">Stay on Page 1</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const CORRECT_PIN = "0916";
         const inputs = document.querySelectorAll('.pin-input');
@@ -265,12 +351,19 @@
                 if (entered === CORRECT_PIN) {
                     document.getElementById('passcode-screen').style.display = 'none';
                     document.getElementById('letter-screen').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('new-letter-modal').style.display = 'flex';
+                    }, 600);
                 } else {
                     errorMsg.innerText = "Incorrect passcode, try again!";
                     inputs.forEach(i => i.value = '');
                     inputs[0].focus();
                 }
             }
+        }
+
+        function closeModal() {
+            document.getElementById('new-letter-modal').style.display = 'none';
         }
     </script>
 </body>
