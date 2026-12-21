@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Wawa — Page 2 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #241b21;
+            --card-bg: rgba(43, 31, 38, 0.9);
+            --accent-rose: #f2a69c;
+            --accent-gold: #fce1b6;
+            --text-main: #fff5f2;
+            --text-muted: #d4b8b2;
+            --border-color: rgba(242, 166, 156, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(242, 166, 156, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(252, 225, 182, 0.2) 0%, transparent 50%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 20px 80px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 580px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .music-box {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .music-box p {
+            font-size: 0.9rem;
+            color: var(--accent-rose);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .letter-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            font-weight: 400;
+        }
+
+        .letter-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            line-height: 1.85;
+            color: var(--text-main);
+            white-space: pre-line;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 25px;
+        }
+
+        .letter-body::-webkit-scrollbar { width: 4px; }
+        .letter-body::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-style: italic;
+            color: var(--accent-rose);
+        }
+
+        .page-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 10px 18px;
+            background: #1a1a1a;
+            color: #ffd1dc;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="music-box">
+            <p>🎵 Page 2 Song (update title if you'd like)</p>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/ZDtQV4J2_hQ?si=0J-4IDprYtQsuzmL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="letter-header">
+            <h1>Still for you, Wawa,</h1>
+        </div>
+
+        <div class="letter-body"><!-- REPLACE THIS PLACEHOLDER WITH YOUR SECOND LETTER -->
+[Write your second letter opening here — e.g., a memory from this week or something you didn't get to say on page 1.]
+
+[Paragraph 2: Add another thought, inside joke, or reminder of how much you appreciate them.]
+
+[Closing line: One last short note before your signature.]
+<!-- END PLACEHOLDER --></div>
+
+        <div class="signature">From Jaja</div>
+    </div>
+
+    <a href="index.html" class="page-nav">← Previous Page</a>
+</body>
+</html>
