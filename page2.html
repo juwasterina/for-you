@@ -127,10 +127,9 @@
             color: var(--accent-rose);
         }
 
-        .page-nav {
+        .page-nav-left, .page-nav-right {
             position: fixed;
             bottom: 20px;
-            left: 20px;
             padding: 10px 18px;
             background: #1a1a1a;
             color: #ffd1dc;
@@ -142,6 +141,9 @@
             box-shadow: 0 8px 20px rgba(0,0,0,0.35);
             z-index: 9999;
         }
+
+        .page-nav-left { left: 20px; }
+        .page-nav-right { right: 20px; }
 
         /* Falling Hearts */
         .hearts-container {
@@ -216,7 +218,8 @@ Sending u virtual hugs and kisses from 820 miles until we close this distance.�
         <div class="signature">From Jaja</div>
     </div>
 
-    <a href="index.html" class="page-nav">← Previous Page</a>
+    <a href="index.html" class="page-nav-left">← Previous Page</a>
+    <a href="page3.html" class="page-nav-right">Certificate →</a>
 
     <script>
         const container = document.getElementById('hearts-container');
