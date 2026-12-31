@@ -43,6 +43,7 @@
             padding: 40px 30px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.3);
             position: relative;
+            z-index: 1;
             animation: fadeIn 1s ease-out;
         }
 
@@ -194,7 +195,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 10, 14, 0.78);
+            background: rgba(15, 10, 14, 0.82);
             backdrop-filter: blur(6px);
             justify-content: center;
             align-items: center;
@@ -208,63 +209,81 @@
             border: 1px solid var(--border-color);
             border-radius: 22px;
             padding: 32px 26px;
-            max-width: 360px;
+            max-width: 370px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
         }
 
         .modal-card h3 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             color: var(--accent-gold);
             margin-bottom: 10px;
-            font-weight: 400;
+            font-weight: 600;
         }
 
         .modal-card p {
             font-size: 0.95rem;
             color: var(--text-muted);
             margin-bottom: 24px;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
-        .modal-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .btn-primary, .btn-secondary {
-            padding: 12px 18px;
+        .btn-primary {
+            display: inline-block;
+            width: 100%;
+            padding: 13px 18px;
             border-radius: 999px;
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.92rem;
             font-weight: 500;
-            cursor: pointer;
             text-decoration: none;
-            border: none;
+            background: var(--accent-rose);
+            color: #241b21;
             transition: transform 0.15s ease, opacity 0.15s ease;
         }
 
-        .btn-primary {
-            background: var(--accent-rose);
-            color: #241b21;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-primary:hover, .btn-secondary:hover {
-            opacity: 0.9;
+        .btn-primary:hover {
+            opacity: 0.92;
             transform: translateY(-1px);
+        }
+
+        /* Falling Hearts */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            top: -10vh;
+            color: var(--accent-rose);
+            opacity: 0.65;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="hearts-container" id="hearts-container"></div>
 
     <div class="container">
         <div id="passcode-screen">
@@ -312,15 +331,12 @@
         </div>
     </div>
 
-    <!-- New Letter Pop-up -->
+    <!-- Certificate Pop-up -->
     <div class="modal-overlay" id="new-letter-modal">
         <div class="modal-card">
-            <h3>💌 A new love letter has arrived</h3>
-            <p>You have an unread note waiting on Page 2. Would you like to open it now?</p>
-            <div class="modal-actions">
-                <a href="page2.html" class="btn-primary">Proceed to Page 2 →</a>
-                <button class="btn-secondary" onclick="closeModal()">Stay on Page 1</button>
-            </div>
+            <h3>🎉 CONGRATULATIONS!</h3>
+            <p>An official renewal notice has just been issued under your name.</p>
+            <a href="page3.html" class="btn-primary">You have no choice, proceed to Page 3 →</a>
         </div>
     </div>
 
@@ -362,9 +378,24 @@
             }
         }
 
-        function closeModal() {
-            document.getElementById('new-letter-modal').style.display = 'none';
+        const container = document.getElementById('hearts-container');
+        const heartSymbols = ['♡', '♥', '💕', '💖', '💗'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 14 + 12) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 11000);
         }
+
+        setInterval(createHeart, 650);
     </script>
 </body>
 </html>
