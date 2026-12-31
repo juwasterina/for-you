@@ -28,14 +28,23 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
-            padding: 25px 20px 90px;
+            align-items: flex-start;
+            padding: 40px 20px 100px;
             overflow-x: hidden;
+        }
+
+        .page-stack {
+            width: 100%;
+            max-width: 620px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            position: relative;
+            z-index: 1;
         }
 
         .certificate {
             width: 100%;
-            max-width: 620px;
             background: var(--card-bg);
             backdrop-filter: blur(16px);
             border: 2px solid var(--accent-gold);
@@ -44,8 +53,6 @@
             border-radius: 24px;
             padding: 46px 34px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-            position: relative;
-            z-index: 1;
             text-align: center;
             animation: fadeIn 1s ease-out;
         }
@@ -175,6 +182,87 @@
             opacity: 0.9;
         }
 
+        .reply-card {
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 26px 28px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+        }
+
+        .reply-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: var(--accent-gold);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .reply-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .reply-input, .reply-textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.28);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.94rem;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .reply-textarea { resize: vertical; }
+
+        .reply-input:focus, .reply-textarea:focus { border-color: var(--accent-gold); }
+
+        .reply-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-send {
+            flex: 1;
+            min-width: 160px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: none;
+            background: var(--accent-rose);
+            color: #241b21;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-copy {
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--accent-gold);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        .reply-status {
+            font-size: 0.86rem;
+            color: var(--accent-gold);
+            margin-top: 12px;
+            min-height: 1.2em;
+            text-align: center;
+        }
+
         .fireworks-btn {
             position: fixed;
             top: 18px;
@@ -263,7 +351,9 @@
         }
 
         @media (max-width: 520px) {
+            body { padding: 24px 16px 100px; }
             .certificate { padding: 34px 22px; }
+            .reply-card { padding: 22px 18px; }
             .cert-header h1 { font-size: 1.9rem; }
             .cert-footer { flex-direction: column; gap: 16px; }
         }
@@ -277,43 +367,60 @@
         Replay Fireworks
     </button>
 
-    <div class="certificate">
-        <div class="cert-badge">Official Auto-Renewal Notice</div>
+    <div class="page-stack">
+        <div class="certificate">
+            <div class="cert-badge">Official Auto-Renewal Notice</div>
 
-        <div class="cert-header">
-            <h1>Relationship Renewal Certificate</h1>
-            <p class="cert-subtitle">Auto-Renewal Notice - Valid Until: Forever</p>
-        </div>
-
-        <div class="awarded-label">Officially Awarded To</div>
-        <div class="awarded-name">Wawa</div>
-
-        <div class="cert-statement">
-            Congratulations! Your relationship with me has been auto renewed. No refunds, no free trials, and no option to opt out. Only hugs and kisses! You are stuck with me!
-        </div>
-
-        <div class="terms-box">
-            <h2>Terms and Conditions</h2>
-            <ul class="terms-list">
-                <li><strong>Renewal Status:</strong> Permanently auto-renewed (consent assumed by continuing to exist)</li>
-                <li><strong>Included Benefits:</strong> Unlimited yapping, repeated eating reminders, noisy wake up calls, and full custody of your snores.</li>
-                <li><strong>Cancellation Policy:</strong> Unavailable. Feature not supported.</li>
-                <li><strong>Distance Clause:</strong> Valid from 820 miles away until we close the gap for good</li>
-            </ul>
-        </div>
-
-        <div class="cert-footer">
-            <div class="sig-block">
-                <div class="sig-line">Jaja</div>
-                <div class="sig-label">Issued by chief yapper and your one and only girlfriend</div>
+            <div class="cert-header">
+                <h1>Relationship Renewal Certificate</h1>
+                <p class="cert-subtitle">Auto-Renewal Notice - Valid Until: Forever</p>
             </div>
-            <div class="sig-block">
-                <div class="sig-line">Wawa</div>
-                <div class="sig-label">Binding for my cutie baby pogi</div>
+
+            <div class="awarded-label">Officially Awarded To</div>
+            <div class="awarded-name">Wawa</div>
+
+            <div class="cert-statement">
+                Congratulations! Your relationship with me has been auto renewed. No refunds, no free trials, and no option to opt out. Only hugs and kisses! You are stuck with me!
             </div>
+
+            <div class="terms-box">
+                <h2>Terms and Conditions</h2>
+                <ul class="terms-list">
+                    <li><strong>Renewal Status:</strong> Permanently auto-renewed (consent assumed by continuing to exist)</li>
+                    <li><strong>Included Benefits:</strong> Unlimited yapping, repeated eating reminders, noisy wake up calls, and full custody of your snores.</li>
+                    <li><strong>Cancellation Policy:</strong> Unavailable. Feature not supported.</li>
+                    <li><strong>Distance Clause:</strong> Valid from 820 miles away until we close the gap for good</li>
+                </ul>
+            </div>
+
+            <div class="cert-footer">
+                <div class="sig-block">
+                    <div class="sig-line">Jaja</div>
+                    <div class="sig-label">Issued by chief yapper and your one and only girlfriend</div>
+                </div>
+                <div class="sig-block">
+                    <div class="sig-line">Wawa</div>
+                    <div class="sig-label">Binding for my cutie baby pogi</div>
+                </div>
+            </div>
+
+            <div class="seal">Seal of Approval: Signed with unlimited hugs and kisses</div>
         </div>
 
-        <div class="seal">Seal of Approval: Signed with unlimited hugs and kisses</div>
+        <div class="reply-card">
+            <h3>Leave a Reply for Jaja</h3>
+            <p>Since you have no choice anyway, send your official response straight to my inbox.</p>
+            <form id="wawa-reply-form" action="https://formspree.io/f/meakdkyj" method="POST">
+                <input type="hidden" name="certificate" value="100-Day Relationship Renewal (Wawa)">
+                <input type="email" name="email" class="reply-input" placeholder="Your email (optional, if you want a reply)">
+                <textarea id="wawa-message" name="message" class="reply-textarea" rows="3" required placeholder="Write your comeback, excuse, or kiss here..."></textarea>
+                <div class="reply-actions">
+                    <button type="submit" class="btn-send">Send to Jaja</button>
+                    <button type="button" class="btn-copy" onclick="copyWawaNote()">Copy Note</button>
+                </div>
+                <div id="reply-status" class="reply-status"></div>
+            </form>
+        </div>
     </div>
 
     <a href="page2.html" class="page-nav-left">Previous Page</a>
@@ -410,7 +517,7 @@
                 osc.frequency.setValueAtTime(startHz, now + offset);
                 osc.frequency.exponentialRampToValueAtTime(endHz, now + offset + duration);
 
-                gain.gain.setValueAtTime(0.0001, now + offset);
+                gain.gain.setValueAtTime(0.001, now + offset);
                 gain.gain.linearRampToValueAtTime(peakGain, now + offset + 0.04);
                 gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + duration);
 
@@ -449,6 +556,39 @@
         window.addEventListener('load', () => {
             setTimeout(triggerCelebration, 300);
         });
+
+        const replyForm = document.getElementById('wawa-reply-form');
+        const replyStatus = document.getElementById('reply-status');
+
+        replyForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            replyStatus.textContent = 'Sending to Jaja...';
+            try {
+                const res = await fetch(replyForm.action, {
+                    method: 'POST',
+                    body: new FormData(replyForm),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    replyStatus.textContent = 'Sent! Jaja got your reply.';
+                    replyForm.reset();
+                } else {
+                    replyStatus.textContent = 'Could not send. Try Copy Note and paste it in Discord.';
+                }
+            } catch {
+                replyStatus.textContent = 'Connection hiccup. Try Copy Note and paste it in Discord.';
+            }
+        });
+
+        function copyWawaNote() {
+            const text = document.getElementById('wawa-message').value.trim();
+            if (!text) {
+                replyStatus.textContent = 'Write a note first.';
+                return;
+            }
+            navigator.clipboard?.writeText(text);
+            replyStatus.textContent = 'Copied to clipboard.';
+        }
     </script>
 </body>
 </html>
