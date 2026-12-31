@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Wawa 💌</title>
+    <title>For Wawa</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -195,7 +195,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 10, 14, 0.82);
+            background: rgba(15, 10, 14, 0.85);
             backdrop-filter: blur(6px);
             justify-content: center;
             align-items: center;
@@ -209,7 +209,7 @@
             border: 1px solid var(--border-color);
             border-radius: 22px;
             padding: 32px 26px;
-            max-width: 370px;
+            max-width: 390px;
             width: 100%;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
@@ -217,20 +217,27 @@
 
         .modal-card h3 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.9rem;
+            font-size: 1.95rem;
             color: var(--accent-gold);
             margin-bottom: 10px;
             font-weight: 600;
         }
 
         .modal-card p {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--text-muted);
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             line-height: 1.55;
+            min-height: 2.8em;
         }
 
-        .btn-primary {
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-yes, .btn-no {
             display: inline-block;
             width: 100%;
             padding: 13px 18px;
@@ -239,12 +246,29 @@
             font-size: 0.92rem;
             font-weight: 500;
             text-decoration: none;
-            background: var(--accent-rose);
-            color: #241b21;
+            border: none;
+            cursor: pointer;
             transition: transform 0.15s ease, opacity 0.15s ease;
         }
 
-        .btn-primary:hover {
+        .btn-yes {
+            background: var(--accent-rose);
+            color: #241b21;
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-no.locked {
+            background: var(--accent-gold);
+            color: #241b21;
+            border: none;
+        }
+
+        .btn-yes:hover, .btn-no:hover {
             opacity: 0.92;
             transform: translateY(-1px);
         }
@@ -271,14 +295,8 @@
         }
 
         @keyframes fall {
-            0% {
-                transform: translateY(-10vh) rotate(0deg);
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(110vh) rotate(360deg);
-                opacity: 0;
-            }
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
         }
     </style>
 </head>
@@ -287,7 +305,7 @@
 
     <div class="container">
         <div id="passcode-screen">
-            <h2>🔒 For Wawa's Eyes Only</h2>
+            <h2>For Wawa's Eyes Only</h2>
             <p>Enter your 4-digit secret code to open</p>
             <div class="pin-inputs">
                 <input type="password" maxlength="1" class="pin-input" autofocus>
@@ -300,7 +318,7 @@
 
         <div id="letter-screen">
             <div class="music-box">
-                <p>🎵 kanegi. - not because</p>
+                <p>kanegi. - not because</p>
                 <div class="video-container">
                     <iframe src="https://www.youtube.com/embed/ZY84RInuj30?si=Td9jqjM8rcw7PGSt&amp;start=23" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
@@ -311,7 +329,7 @@
             </div>
 
             <div class="letter-body">You might not understand the logic again behind my crazy antics like this but, I just wanted to let you know:
-                That I realized something, ahahahahaha you know I was anxious last last night, because I wasn’t used to the silence in call and I don’t understand how it is okay, like how can u be okay with me not talking? When im going crazy thinking I will just waste ur time? I know yeah im dumb, I know, idiot me. 
+                That I realized something, ahahahahaha you know I was anxious last last night, because I wasn't used to the silence in call and I don't understand how it is okay, like how can u be okay with me not talking? When im going crazy thinking I will just waste ur time? I know yeah im dumb, I know, idiot me. 
                 
                 Cos only after last night did I realize how your presence means so much to me, even if we are not talking just knowing you are on the other side it feels so much better. 
                 
@@ -319,24 +337,27 @@
                 
                 Then suddenly I have you who worries about me too? Hayssst! 
                 
-                I didn’t know that its normal to be speechless at times? cos its not everyday we can talk so much, and we sometimes could run out of things we can talk about. But you being there really makes a big difference. 
+                I didn't know that its normal to be speechless at times? cos its not everyday we can talk so much, and we sometimes could run out of things we can talk about. But you being there really makes a big difference. 
                 
                 I love u when ur chaotic and I love you when ur calm and quiet. 
                 
-                I'm still learning I hope u don’t mind me being slow ☺️</div>
+                I'm still learning I hope u don't mind me being slow</div>
 
             <div class="signature">From Jaja</div>
 
-            <a href="page2.html" class="page-nav">Next Page →</a>
+            <a href="page2.html" class="page-nav">Next Page</a>
         </div>
     </div>
 
     <!-- Certificate Pop-up -->
     <div class="modal-overlay" id="new-letter-modal">
         <div class="modal-card">
-            <h3>🎉 CONGRATULATIONS!</h3>
-            <p>An official renewal notice has just been issued under your name.</p>
-            <a href="page3.html" class="btn-primary">You have no choice, proceed to Page 3 →</a>
+            <h3>CONGRATULATIONS!</h3>
+            <p id="modal-question">An official renewal notice has just been issued under your name. Do you accept?</p>
+            <div class="modal-buttons">
+                <a href="page3.html" class="btn-yes" id="btn-yes">Yes</a>
+                <button type="button" class="btn-no" id="btn-no">No</button>
+            </div>
         </div>
     </div>
 
@@ -378,21 +399,39 @@
             }
         }
 
+        /* 3-Click Rigged "No" Button */
+        let noClicks = 0;
+        const modalQuestion = document.getElementById('modal-question');
+        const btnNo = document.getElementById('btn-no');
+
+        btnNo.addEventListener('click', () => {
+            noClicks++;
+            if (noClicks === 1) {
+                modalQuestion.textContent = "Nice try! I will ask you again.";
+            } else if (noClicks === 2) {
+                modalQuestion.textContent = "You clicked wrong, try again.";
+            } else if (noClicks === 3) {
+                modalQuestion.textContent = "Better luck next life, let's go get you locked up";
+                btnNo.textContent = "Proceed to Page 3";
+                btnNo.classList.add('locked');
+            } else {
+                window.location.href = "page3.html";
+            }
+        });
+
+        /* Falling Hearts */
         const container = document.getElementById('hearts-container');
-        const heartSymbols = ['♡', '♥', '💕', '💖', '💗'];
+        const heartSymbols = ['\u2661', '\u2665'];
 
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
-            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
             heart.style.left = Math.random() * 100 + 'vw';
             heart.style.fontSize = (Math.random() * 14 + 12) + 'px';
             heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
             container.appendChild(heart);
-
-            setTimeout(() => {
-                heart.remove();
-            }, 11000);
+            setTimeout(() => heart.remove(), 11000);
         }
 
         setInterval(createHeart, 650);
