@@ -205,9 +205,10 @@
             color: var(--text-muted);
             text-align: center;
             margin-bottom: 16px;
+            line-height: 1.5;
         }
 
-        .reply-input, .reply-textarea {
+        .reply-textarea {
             width: 100%;
             padding: 13px 15px;
             border-radius: 14px;
@@ -218,11 +219,10 @@
             font-size: 0.94rem;
             margin-bottom: 12px;
             outline: none;
+            resize: vertical;
         }
 
-        .reply-textarea { resize: vertical; }
-
-        .reply-input:focus, .reply-textarea:focus { border-color: var(--accent-gold); }
+        .reply-textarea:focus { border-color: var(--accent-gold); }
 
         .reply-actions {
             display: flex;
@@ -262,6 +262,52 @@
             min-height: 1.2em;
             text-align: center;
         }
+
+        .notes-wall {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .note-item {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(242, 166, 156, 0.28);
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-align: left;
+        }
+
+        .note-meta {
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            margin-bottom: 4px;
+        }
+
+        .note-text {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            line-height: 1.45;
+        }
+
+        .notes-footer {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-clear-notes {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-decoration: underline;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .btn-clear-notes:hover { opacity: 1; color: var(--accent-rose); }
 
         .fireworks-btn {
             position: fixed;
@@ -408,11 +454,10 @@
         </div>
 
         <div class="reply-card">
-            <h3>Leave a Reply for Jaja</h3>
-            <p>Since you have no choice anyway, send your official response straight to my inbox.</p>
+            <h3>Reply Jaja a love note</h3>
+            <p>if you have any violent reaction please type in and send your statements below. I'd love to read what you are thinking right now.</p>
             <form id="wawa-reply-form" action="https://formspree.io/f/meakdkyj" method="POST">
                 <input type="hidden" name="certificate" value="100-Day Relationship Renewal (Wawa)">
-                <input type="email" name="email" class="reply-input" placeholder="Your email (optional, if you want a reply)">
                 <textarea id="wawa-message" name="message" class="reply-textarea" rows="3" required placeholder="Write your comeback, excuse, or kiss here..."></textarea>
                 <div class="reply-actions">
                     <button type="submit" class="btn-send">Send to Jaja</button>
@@ -420,6 +465,11 @@
                 </div>
                 <div id="reply-status" class="reply-status"></div>
             </form>
+
+            <div id="notes-wall" class="notes-wall"></div>
+            <div class="notes-footer" id="notes-footer" style="display:none;">
+                <button type="button" class="btn-clear-notes" onclick="clearLocalNotes()">Clear saved notes on this device</button>
+            </div>
         </div>
     </div>
 
@@ -557,11 +607,55 @@
             setTimeout(triggerCelebration, 300);
         });
 
+        const NOTES_KEY = 'wawa_renewal_notes_v1';
+        const notesWall = document.getElementById('notes-wall');
+        const notesFooter = document.getElementById('notes-footer');
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderNotes() {
+            const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
+            notesWall.innerHTML = notes.map(n => `
+                <div class="note-item">
+                    <div class="note-meta">Wawa · ${escapeHtml(n.time)}</div>
+                    <div class="note-text">${escapeHtml(n.text)}</div>
+                </div>
+            `).join('');
+            notesFooter.style.display = notes.length ? 'flex' : 'none';
+        }
+
+        function saveLocalNote(text) {
+            const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
+            notes.unshift({
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            localStorage.setItem(NOTES_KEY, JSON.stringify(notes.slice(0, 20)));
+            renderNotes();
+        }
+
+        function clearLocalNotes() {
+            localStorage.removeItem(NOTES_KEY);
+            renderNotes();
+        }
+
+        renderNotes();
+
         const replyForm = document.getElementById('wawa-reply-form');
         const replyStatus = document.getElementById('reply-status');
+        const messageInput = document.getElementById('wawa-message');
 
         replyForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const text = messageInput.value.trim();
+            if (!text) return;
+
             replyStatus.textContent = 'Sending to Jaja...';
             try {
                 const res = await fetch(replyForm.action, {
@@ -570,6 +664,7 @@
                     headers: { 'Accept': 'application/json' }
                 });
                 if (res.ok) {
+                    saveLocalNote(text);
                     replyStatus.textContent = 'Sent! Jaja got your reply.';
                     replyForm.reset();
                 } else {
@@ -581,7 +676,7 @@
         });
 
         function copyWawaNote() {
-            const text = document.getElementById('wawa-message').value.trim();
+            const text = messageInput.value.trim();
             if (!text) {
                 replyStatus.textContent = 'Write a note first.';
                 return;
